@@ -79,6 +79,21 @@ td.actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .step span { display: none; }
 .step.done { color: var(--ok); border-top-color: var(--ok); font-weight: 600; }
 
+/* ── Bulk Ops Panel ── */
+.bulk-ops-panel { border-left: 4px solid var(--primary); background: #f8f9ff; }
+
+/* ── Round badge in table ── */
+.status.round { background: #ede9fe; color: #5b21b6; }
+
+/* ── Preview summary grid ── */
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.preview-cell { text-align: center; padding: 10px 8px; }
+.preview-cell .pv { font-size: 1.4rem; font-weight: 700; }
+.preview-cell .pl { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+
+/* ── File input reset ── */
+input[type="file"] { padding: 6px; }
+
 @media (max-width: 800px) {
   .shell { flex-direction: column; }
   .sidebar { width: 100%; height: auto; position: static; }
