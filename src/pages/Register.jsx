@@ -13,6 +13,7 @@ export default function Register() {
     name: '',
     email: '',
     password: '',
+    passingYear: ' ',
     rollNumber: '',
   });
 
@@ -41,7 +42,8 @@ export default function Register() {
         form.name,
         form.email,
         form.password,
-        form.rollNumber
+        form.rollNumber,
+        form.passingYear
       );
 
       setOtpSent(true);
@@ -140,6 +142,20 @@ export default function Register() {
                 maxLength={11}
                 value={form.rollNumber}
                 onChange={set('rollNumber')}
+              />
+            </label>
+            <label>
+              Passing Year
+              <input
+                type="text"
+                required
+                inputMode="numeric"
+                minLength={4}
+                maxLength={4}
+                pattern="[0-9]{4}"
+                placeholder="2027"
+                value={form.passingYear}
+                onChange={set('passingYear')}
               />
             </label>
 

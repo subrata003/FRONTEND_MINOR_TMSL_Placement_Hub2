@@ -14,8 +14,8 @@ const FIELDS = [
 ];
 
 export default function Profile() {
-  const [p,       setP]       = useState(null);
-  const [error,   setError]   = useState('');
+  const [p, setP] = useState(null);
+  const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [phoneErr, setPhoneErr] = useState('');
 
@@ -71,11 +71,20 @@ export default function Profile() {
             <input
               type={type}
               step={k === 'cgpa' ? '0.01' : undefined}
+
               min={type === 'number' ? 0 : undefined}
               required={k === 'name'}
               value={p[k] ?? ''}
               onChange={set(k)}
-              style={k === 'phone' && phoneErr ? { borderColor: 'var(--danger)' } : {}}
+              readOnly={k === 'rollNumber' || k === 'passingYear'}
+              style={{
+                ...(k === 'phone' && phoneErr
+                  ? { borderColor: 'var(--danger)' }
+                  : {}),
+                ...(k === 'rollNumber' || k === 'passingYear'
+                  ? { backgroundColor: '#f3f4f6', cursor: 'not-allowed' }
+                  : {})
+              }}
             />
             {k === 'phone' && phoneErr && (
               <span style={{ color: 'var(--danger)', fontSize: '.8rem', marginTop: 3, display: 'block' }}>

@@ -23,8 +23,8 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
-  const register = async (name, email, password,rollNumber) => {
-    const { data } = await api.post('/auth/register', { name, email, password ,rollNumber});
+  const register = async (name, email, password,rollNumber,passingYear) => {
+    const { data } = await api.post('/auth/register', { name, email, password ,rollNumber,passingYear: Number(passingYear)});
     // localStorage.setItem('token', data.token);
     // setUser(data.user);
     return data.user;
