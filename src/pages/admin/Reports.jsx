@@ -54,7 +54,7 @@ export default function Reports() {
           <tbody>
             {results.map((r) => (
               <tr key={r._id}>
-                <td>{r.student?.name}<div className="muted small">{r.student?.rollNo}</div></td>
+                <td>{r.student?.name}<div className="muted small">{r.student?.rollNumber || r.student?.rollNo}</div></td>
                 <td>{r.student?.department || '—'}</td><td>{r.job?.company?.name}</td><td>{r.job?.title}</td>
                 <td><StatusBadge status={r.status} /></td><td>{lpa(r.package)}</td><td>{r.remarks || '—'}</td>
               </tr>

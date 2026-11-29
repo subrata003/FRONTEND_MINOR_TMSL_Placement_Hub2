@@ -26,7 +26,13 @@ export default function Applications() {
   const flashE = (msg) => { setError(msg);   setSuccess(''); };
 
   const setStatus = async (app, status) => {
-    try { await api.patch(`/applications/${app._id}/status`, { status }); flash(`Marked ${status}`); load(); }
+    let reason;
+    if (status === 'Rejected') {
+      const input = prompt(`Reject ${app.student?.name}'s application? Enter reason (optional):`, 'Not shortlisted by Placement Cell');
+      if (input === null) return; // cancelled
+      reason = input;
+    }
+    try { await api.patch(`/applications/${app._id}/status`, { status, reason }); flash(`Marked ${status}`); load(); }
     catch (e) { flashE(errMsg(e)); }
   };
 
